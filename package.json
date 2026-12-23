@@ -1,0 +1,33 @@
+{
+  "name": "ai-agents-for-students",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20.6"
+  },
+  "scripts": {
+    "00a": "node --env-file=.env 00-warmup/00a-read-env.js",
+    "00b": "node 00-warmup/00b-object-to-text.js",
+    "00c": "node 00-warmup/00c-nested-object.js",
+    "00d": "node 00-warmup/00d-array-of-objects.js",
+    "01a": "node 01-api-basics/01a-get-request.js",
+    "01b": "node 01-api-basics/01b-post-request.js",
+    "01c": "node 01-api-basics/01c-check-errors.js",
+    "02a": "node --env-file=.env 02-one-call/02a-first-request.js",
+    "02b": "node --env-file=.env 02-one-call/02b-pick-the-answer.js",
+    "02c": "node --env-file=.env 02-one-call/02c-handle-errors.js",
+    "02d": "node --env-file=.env 02-one-call/02d-ask-from-terminal.js",
+    "03b": "node --env-file=.env 03-llm-helper/03b-use-helper.js",
+    "04a": "node --env-file=.env 04-memory/04a-model-forgets.js",
+    "04b": "node --env-file=.env 04-memory/04b-model-remembers.js",
+    "04c": "node --env-file=.env 04-memory/04c-mini-chat-loop.js",
+    "05a": "node --env-file=.env 05-system-prompt/05a-one-system-prompt.js",
+    "05b": "node --env-file=.env 05-system-prompt/05b-compare-roles.js",
+    "05c": "node --env-file=.env 05-system-prompt/05c-json-output.js",
+    "06a": "node 06-tool-call/06a-just-the-tool.js",
+    "06b": "node 06-tool-call/06b-describe-the-tool.js",
+    "06c": "node --env-file=.env 06-tool-call/06c-model-requests-tool.js",
+    "06d": "node --env-file=.env 06-tool-call/06d-run-the-request.js",
+    "06e": "node --env-file=.env 06-tool-call/06e-complete-tool-loop.js"
+  }
+}
