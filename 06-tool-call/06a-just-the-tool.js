@@ -5,14 +5,19 @@
 // There is NO AI here at all. A "tool" is simply a regular JavaScript function
 // that lives in your code. Only your code can see or run it.
 
-import { readdirSync } from "node:fs"; // built-in Node function to list a folder
+function calculator(input) {
+  const { a, b, operation } = input;
 
-function list_files(input) {
-  const names = readdirSync(input.path); // returns an array of file names
-  return names.join("\n");               // turn the array into one neat string
+  if (operation === "add") return String(a + b);
+  if (operation === "subtract") return String(a - b);
+  if (operation === "multiply") return String(a * b);
+  if (operation === "divide") {
+    return b === 0 ? "Cannot divide by zero" : String(a / b);
+  }
+  return "Unknown operation: " + operation;
 }
 
 // Call it ourselves first to prove it works.
-console.log(list_files({ path: "marks-app" }));
+console.log(calculator({ a: 12, b: 8, operation: "multiply" }));
 
-// TRY THIS: pass "." instead of "marks-app" to list the files in the project root.
+// TRY THIS: try "add", "subtract", "divide", and dividing by 0.

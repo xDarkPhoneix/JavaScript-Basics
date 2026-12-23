@@ -4,7 +4,7 @@
 //
 // Nothing inside the model changed! We just resend the whole conversation every time.
 
-import { callLLM } from "../03-llm-helper/03a-llm-helper.js";
+import { callLLM } from "../03-llm-helper/03c-llm-helper.js";
 
 // One shared array that stores the whole conversation.
 const messages = [{ role: "user", content: "My name is Riya." }];

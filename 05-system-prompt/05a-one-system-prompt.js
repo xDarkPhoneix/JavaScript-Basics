@@ -5,7 +5,7 @@
 // Think of { role: "system" } as the instruction card handed to an actor
 // BEFORE the user asks their question.
 
-import { callLLM } from "../03-llm-helper/03a-llm-helper.js";
+import { callLLM } from "../03-llm-helper/03c-llm-helper.js";
 
 const messages = [
   // HOW the model should behave

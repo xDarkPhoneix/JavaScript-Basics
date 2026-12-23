@@ -4,7 +4,7 @@
 //
 // Each call to callLLM() is like calling a stranger who starts from zero.
 
-import { callLLM } from "../03-llm-helper/03a-llm-helper.js";
+import { callLLM } from "../03-llm-helper/03c-llm-helper.js";
 
 // Call 1: we tell the model our name.
 const reply1 = await callLLM([{ role: "user", content: "My name is Riya." }]);

@@ -6,25 +6,34 @@
 // It only sees this JSON description telling it what the tool is called,
 // what it does, and what inputs it expects.
 
-const listFilesDescription = {
+const calculatorDescription = {
   type: "function",
   function: {
-    name: "list_files",
-    description: "List the names of the files in a folder.",
+    name: "calculator",
+    description: "Add, subtract, multiply, or divide two numbers.",
     parameters: {
       type: "object",
       properties: {
-        path: {
+        a: {
+          type: "number",
+          description: "The first number",
+        },
+        b: {
+          type: "number",
+          description: "The second number",
+        },
+        operation: {
           type: "string",
-          description: "The folder to look in",
+          enum: ["add", "subtract", "multiply", "divide"],
+          description: "The math operation to perform",
         },
       },
-      required: ["path"], // the model MUST provide "path"
+      required: ["a", "b", "operation"], // the model MUST provide all three
     },
   },
 };
 
 console.log("Only THIS JSON is sent to the model:");
-console.log(JSON.stringify([listFilesDescription], null, 2));
+console.log(JSON.stringify([calculatorDescription], null, 2));
 
-// TRY THIS: write a second description object called read_file that requires a "path" string.
+// TRY THIS: add a "power" option to the enum list so the model knows it exists.

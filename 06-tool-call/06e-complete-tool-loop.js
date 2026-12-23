@@ -4,35 +4,50 @@
 //
 // Full message order sent to the model at Step 4:
 //   1. { role: "user", content: "..." }
-//   2. { role: "assistant", tool_calls: [...] }      <- the model's request
-//   3. { role: "tool", tool_call_id, content: "..." } <- OUR tool's result
+//   2. { role: "assistant", tool_calls: [...] }        <- the model's request
+//   3. { role: "tool", tool_call_id, content: "..." }  <- OUR tool's result
 
-import { readdirSync } from "node:fs";
-import { callLLM } from "../03-llm-helper/03a-llm-helper.js";
+import { callLLM } from "../03-llm-helper/03c-llm-helper.js";
 
-function list_files(input) {
-  return readdirSync(input.path).join("\n");
+function calculator(input) {
+  const { a, b, operation } = input;
+
+  if (operation === "add") return String(a + b);
+  if (operation === "subtract") return String(a - b);
+  if (operation === "multiply") return String(a * b);
+  if (operation === "divide") {
+    return b === 0 ? "Cannot divide by zero" : String(a / b);
+  }
+  return "Unknown operation: " + operation;
 }
 
 const tools = [
   {
     type: "function",
     function: {
-      name: "list_files",
-      description: "List the names of the files in a folder.",
+      name: "calculator",
+      description: "Add, subtract, multiply, or divide two numbers.",
       parameters: {
         type: "object",
         properties: {
-          path: { type: "string", description: "The folder to look in" },
+          a: { type: "number", description: "The first number" },
+          b: { type: "number", description: "The second number" },
+          operation: {
+            type: "string",
+            enum: ["add", "subtract", "multiply", "divide"],
+            description: "The math operation to perform",
+          },
         },
-        required: ["path"],
+        required: ["a", "b", "operation"],
       },
     },
   },
 ];
 
 // STEP 1: prepare the question and the tool menu.
-const messages = [{ role: "user", content: "What files are in my marks-app folder?" }];
+const messages = [
+  { role: "user", content: "What is 347 multiplied by 89? Use the calculator tool." },
+];
 
 // STEP 2: the model asks for a tool.
 const reply = await callLLM(messages, tools);
@@ -46,7 +61,7 @@ if (!reply.tool_calls) {
 // STEP 3: OUR code runs the requested tool.
 const toolCall = reply.tool_calls[0];
 const input = JSON.parse(toolCall.function.arguments); // text -> object
-const result = list_files(input);
+const result = calculator(input);
 
 // Attach tool_call_id so the model knows which request this result answers.
 messages.push({
@@ -59,5 +74,5 @@ messages.push({
 const finalAnswer = await callLLM(messages, tools);
 console.log(finalAnswer.content);
 
-// TRY THIS: add a second tool read_file using readFileSync(input.path, "utf8") from "node:fs",
-// pick which function to run using toolCall.function.name, and ask about marks-app/marks.js!
+// TRY THIS: add a "power" operation (a ** b) to both calculator() and the enum list,
+// then ask "What is 7 to the power of 5? Use the calculator tool."

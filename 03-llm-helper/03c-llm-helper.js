@@ -1,4 +1,4 @@
-// HELPER 03a: Demo 02 wrapped inside one reusable function.
+// HELPER 03c: Demo 02 wrapped inside one reusable function.
 // Other demos import this file instead of copy-pasting fetch() every time.
 //
 // Inputs:

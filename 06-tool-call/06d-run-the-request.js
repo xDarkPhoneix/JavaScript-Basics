@@ -3,14 +3,21 @@
 // (Or: npm run 06d)
 //
 // Here we read reply.tool_calls[0], parse its JSON arguments string into an object,
-// and run list_files() ourselves. We have NOT sent the result back to the model yet!
+// and run calculator() ourselves. We have NOT sent the result back to the model yet!
 
-import { readdirSync } from "node:fs";
-import { callLLM } from "../03-llm-helper/03a-llm-helper.js";
+import { callLLM } from "../03-llm-helper/03c-llm-helper.js";
 
 // Half 1: our actual JS function.
-function list_files(input) {
-  return readdirSync(input.path).join("\n");
+function calculator(input) {
+  const { a, b, operation } = input;
+
+  if (operation === "add") return String(a + b);
+  if (operation === "subtract") return String(a - b);
+  if (operation === "multiply") return String(a * b);
+  if (operation === "divide") {
+    return b === 0 ? "Cannot divide by zero" : String(a / b);
+  }
+  return "Unknown operation: " + operation;
 }
 
 // Half 2: the description the model sees.
@@ -18,21 +25,27 @@ const tools = [
   {
     type: "function",
     function: {
-      name: "list_files",
-      description: "List the names of the files in a folder.",
+      name: "calculator",
+      description: "Add, subtract, multiply, or divide two numbers.",
       parameters: {
         type: "object",
         properties: {
-          path: { type: "string", description: "The folder to look in" },
+          a: { type: "number", description: "The first number" },
+          b: { type: "number", description: "The second number" },
+          operation: {
+            type: "string",
+            enum: ["add", "subtract", "multiply", "divide"],
+            description: "The math operation to perform",
+          },
         },
-        required: ["path"],
+        required: ["a", "b", "operation"],
       },
     },
   },
 ];
 
 const reply = await callLLM(
-  [{ role: "user", content: "What files are in my marks-app folder?" }],
+  [{ role: "user", content: "What is 347 multiplied by 89? Use the calculator tool." }],
   tools,
 );
 
@@ -44,13 +57,13 @@ if (!reply.tool_calls) {
 
 const toolCall = reply.tool_calls[0];
 
-// function.arguments arrives as JSON text (e.g. '{"path":"marks-app"}'), so parse it!
+// function.arguments arrives as JSON text (e.g. '{"a":347,"b":89,"operation":"multiply"}'), so parse it!
 const input = JSON.parse(toolCall.function.arguments);
 console.log("Model asked to run:", toolCall.function.name, "with", input);
 
 // OUR code decides whether to run it, and executes it right here.
-const result = list_files(input);
-console.log("\nResult from OUR code:\n" + result);
+const result = calculator(input);
+console.log("\nResult from OUR code:", result);
 
-// TRY THIS: think — if the model asked for a secret folder like "/etc",
-// where in this code would you block it? (Right before calling list_files!)
+// TRY THIS: think — where in this code would you reject negative numbers or division by 0?
+// (Right before calling calculator!)

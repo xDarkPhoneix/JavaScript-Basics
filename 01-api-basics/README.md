@@ -2,7 +2,7 @@
 
 Before calling an AI model in `02-one-call/`, let's practice with a **free public JSON API** ([JSONPlaceholder](https://jsonplaceholder.typicode.com)) that needs **no API key**.
 
-Once you understand these scripts, you already know how to call almost any API on the internet—including OpenAI, OpenRouter, Ollama, weather APIs, and payment APIs.
+Once you understand these scripts, you already know how to call almost any API on the internet—including OpenAI, Ollama, weather APIs, and payment APIs.
 
 ---
 
@@ -14,6 +14,7 @@ From the project root (no `.env` or API key required, just internet access):
 npm run 01a   # GET: fetch a post
 npm run 01b   # POST: send JSON data
 npm run 01c   # Handle a 404 error with response.ok
+npm run 01d   # TODO: fetch live weather with your own API key
 ```
 
 *(Or run directly with `node 01-api-basics/01a-get-request.js`, etc.)*
@@ -123,6 +124,17 @@ Metadata from the server—for example, `response.headers.get("content-type")` t
 
 ### 3. Response Body (`await response.json()`)
 The actual data returned by the server. `await response.json()` reads the JSON text and turns it back into a normal JavaScript object (like `JSON.parse`).
+
+---
+
+## Your Turn (TODO): Weather API (`01d-weather-todo.js`)
+
+Ready to use a **real API key** before moving to LLMs? Follow the full step-by-step guide in [`01d-weather-todo.md`](./01d-weather-todo.md) and complete [`01d-weather-todo.js`](./01d-weather-todo.js):
+
+1. Get a free API key from [OpenWeatherMap](https://openweathermap.org/).
+2. Add `WEATHER_API_KEY=your-key-here` to your `.env` file.
+3. Fetch live weather for Indian cities (`Mumbai`, `New Delhi`, `Bengaluru`, `Chennai`, etc.) using query params (`q`, `appid`, `units=metric`), check `response.ok`, and print the city, temperature, and condition.
+4. Run it with `npm run 01d`.
 
 ---
 

@@ -5,7 +5,7 @@
 // This is just 04b placed inside a while loop.
 
 import { createInterface } from "node:readline/promises";
-import { callLLM } from "../03-llm-helper/03a-llm-helper.js";
+import { callLLM } from "../03-llm-helper/03c-llm-helper.js";
 
 // Lets us read lines typed by the user in the terminal.
 const rl = createInterface({ input: process.stdin, output: process.stdout });

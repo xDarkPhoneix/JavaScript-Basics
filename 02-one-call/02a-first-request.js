@@ -9,7 +9,7 @@ const response = await fetch(process.env.LLM_URL, {
   method: "POST", // POST means "we are sending data to the server"
   headers: {
     // Prove who we are using the key from .env
-    "Authorization": "Bearer " + process.env.LLM_API_KEY,
+    Authorization: "Bearer " + process.env.LLM_API_KEY,
     // Tell the server the body is JSON text
     "Content-Type": "application/json",
   },
@@ -24,6 +24,6 @@ const response = await fetch(process.env.LLM_URL, {
 const data = await response.json();
 
 // null, 2 tells JSON.stringify to indent nicely with 2 spaces
-console.log(JSON.stringify(data, null, 2));
+console.log(JSON.stringify(data));
 
 // TRY THIS: change "Say hi in 5 words." to your own question and find usage.total_tokens in the output.

@@ -5,7 +5,7 @@
 // System prompts aren't just for fun voices — they let YOUR code read the answer
 // as structured data using JSON.parse() (just like warm-up 00b!).
 
-import { callLLM } from "../03-llm-helper/03a-llm-helper.js";
+import { callLLM } from "../03-llm-helper/03c-llm-helper.js";
 
 const reply = await callLLM([
   {

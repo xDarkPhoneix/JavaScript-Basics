@@ -6,12 +6,12 @@
 //   [0] = node, [1] = script path, [2] = your first argument.
 
 // Use the terminal argument if given, otherwise fall back to a default question.
-const question = process.argv[2] || "Tell me one fun science fact.";
+const question = "Tell me one fun science fact.";
 
 const response = await fetch(process.env.LLM_URL, {
   method: "POST",
   headers: {
-    "Authorization": "Bearer " + process.env.LLM_API_KEY,
+    Authorization: "Bearer " + process.env.LLM_API_KEY,
     "Content-Type": "application/json",
   },
   body: JSON.stringify({

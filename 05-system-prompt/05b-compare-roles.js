@@ -4,7 +4,7 @@
 //
 // Notice we NEVER change the user question — only the system message changes!
 
-import { callLLM } from "../03-llm-helper/03a-llm-helper.js";
+import { callLLM } from "../03-llm-helper/03c-llm-helper.js";
 
 const question = "What is a loop in programming?";
 
